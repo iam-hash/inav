@@ -1,20 +1,3 @@
-/*
- * This file is part of Cleanflight.
- *
- * Cleanflight is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Cleanflight is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Cleanflight.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 #pragma once
 
 #define TARGET_BOARD_IDENTIFIER "MK41"
@@ -27,27 +10,18 @@
 #define BEEPER                  PB2
 #define BEEPER_INVERTED
 
-// *************** SPI1 Gyro & ACC **********************
+// *************** I2C1 Gyro & ACC (GY-87 / MPU6050) **********************
+#define USE_IMU_MPU6050
+#define IMU_MPU6050_ALIGN       CW0_DEG
+#define MPU6050_I2C_BUS         BUS_I2C1
+
+// *************** SPI1 (Kept enabled for SDCard / Misc) ******************
 #define USE_SPI
 #define USE_SPI_DEVICE_1
 
 #define SPI1_SCK_PIN            PA5
 #define SPI1_MISO_PIN           PA6
 #define SPI1_MOSI_PIN           PA7
-
-#define USE_IMU_MPU6000
-#define IMU_MPU6000_ALIGN       CW180_DEG
-#define MPU6000_CS_PIN          PA4
-#define MPU6000_SPI_BUS         BUS_SPI1
-
-#define USE_IMU_MPU6500
-#define IMU_MPU6500_ALIGN       CW180_DEG
-#define MPU6500_CS_PIN          PA4
-#define MPU6500_SPI_BUS         BUS_SPI1
-
-#define USE_EXTI
-#define GYRO_INT_EXTI            PA1
-#define USE_MPU_DATA_READY_SIGNAL
 
 // *************** SPI2 OSD *****************************
 #define USE_SPI_DEVICE_2
