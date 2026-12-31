@@ -35,8 +35,8 @@
 
 // *************** UART *****************************
 #define USE_VCP
-#define VBUS_SENSING_PIN        PC15
-#define VBUS_SENSING_ENABLED
+//#define VBUS_SENSING_PIN        PC15
+//#define VBUS_SENSING_ENABLED
 
 #define USE_UART1
 #define UART1_TX_PIN            PA9
